@@ -1,0 +1,128 @@
+/* The First Ferry — dawn-paper harbour, ink navy, signal red.
+   One fixed 1024x640 stage so screenshots read exactly as drawn:
+   headline decision on top, twin scene filling the frame, a slim
+   priced rail at the right, proof counts only in the footer. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #f7e8c8; color: #22304a; min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage {
+  width: 1024px; height: 640px; background: #fff7ea; position: relative;
+  border: 4px solid #22304a; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+header {
+  padding: 10px 16px 8px; border-bottom: 3px solid #22304a;
+  background: linear-gradient(90deg, #ffe3b3, #fff7ea 55%, #ffd9e0);
+  display: flex; gap: 14px; align-items: center;
+}
+header .brand { flex: 1; min-width: 0; }
+.eyebrow {
+  font-size: 12px; letter-spacing: 3px; font-weight: 800; color: #9d0208;
+  text-transform: uppercase;
+}
+h1 { font-size: 27px; line-height: 1.12; font-weight: 800; }
+h1 .stake { color: #9d0208; }
+h1 .loss { color: #38618c; }
+.counter {
+  text-align: center; background: #22304a; color: #fff7ea; border-radius: 12px;
+  padding: 7px 16px 9px; min-width: 172px;
+}
+.counter .big { font-size: 30px; font-weight: 800; line-height: 1; }
+.counter .big b { color: #ffd166; }
+.counter .small { font-size: 12px; letter-spacing: 2px; margin-top: 3px; }
+main { flex: 1; display: flex; gap: 10px; padding: 10px 12px 6px; min-height: 0; }
+.twins { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.panels { display: flex; gap: 10px; }
+.panel { flex: 1 1 0; min-width: 0; }
+.panel .label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 800; letter-spacing: 1px; padding: 0 2px 5px;
+}
+.panel .label .tag {
+  background: #2a9d8f; color: #fff; border-radius: 20px; padding: 2px 10px;
+  font-size: 12px; letter-spacing: 1px;
+}
+.panel.copy .label .tag { background: #e63946; }
+.frame {
+  border: 3px solid #22304a; border-radius: 10px; overflow: hidden;
+  cursor: crosshair; background: #ffe3b3; line-height: 0; position: relative;
+}
+.frame svg { width: 100%; height: auto; display: block; }
+.frame.shake { animation: shake .35s; }
+@keyframes shake {
+  25% { transform: translateX(-5px); } 55% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+}
+.message {
+  background: #22304a; color: #fff7ea; border-radius: 10px; padding: 9px 14px;
+  font-size: 16.5px; line-height: 1.3; min-height: 58px;
+  display: flex; align-items: center; gap: 10px;
+}
+.message b { color: #ffd166; }
+.message .bell { font-size: 22px; }
+aside {
+  width: 176px; flex: none; display: flex; flex-direction: column; gap: 8px;
+}
+.rival {
+  background: #ffe5ec; border: 3px solid #22304a; border-radius: 12px;
+  padding: 6px 9px; text-align: center;
+}
+.rival .face { font-size: 26px; line-height: 1.05; }
+.rival .name { font-weight: 800; font-size: 15px; }
+.rival .threat { font-size: 11.5px; line-height: 1.3; color: #5b3a4a; }
+.rail-title { font-size: 12px; letter-spacing: 2px; font-weight: 800; color: #9d0208; }
+button {
+  font-family: inherit; cursor: pointer; border: 2.5px solid #22304a;
+  border-radius: 10px; background: #fff; color: #22304a; text-align: left;
+  padding: 5px 9px; font-size: 13.5px; line-height: 1.25; width: 100%;
+}
+button:hover { background: #ffe3b3; }
+button .price { float: right; font-weight: 800; color: #9d0208; }
+button small { display: block; font-size: 10.5px; color: #5b6b82; }
+button.chosen { background: #ffd166; }
+button:disabled { opacity: .45; cursor: default; }
+.meters { display: flex; gap: 8px; }
+.meter {
+  flex: 1; background: #e0fbfc; border: 2.5px solid #22304a; border-radius: 10px;
+  text-align: center; padding: 6px 2px;
+}
+.meter .v { font-size: 16px; font-weight: 800; line-height: 1.1; }
+.meter .k { font-size: 9px; letter-spacing: .4px; color: #38618c; white-space: nowrap; }
+.meter.warn { background: #ffd6a5; }
+footer {
+  border-top: 3px solid #22304a; background: #22304a; color: #fff7ea;
+  padding: 7px 16px; font-size: 13.5px; display: flex; gap: 16px;
+  align-items: center; white-space: nowrap; overflow: hidden;
+}
+footer b { color: #ffd166; }
+footer .keys { margin-left: auto; color: #b8c6db; font-size: 12.5px; }
+/* Atlas + results screens keep the same stage and headline. */
+.atlas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
+.atlas-card { border: 3px solid #22304a; border-radius: 10px; overflow: hidden; background: #fff; }
+.atlas-card svg { width: 100%; height: 110px; display: block; background:#ffe3b3; }
+.atlas-card .cap { padding: 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.atlas-card .cap small { display: block; font-weight: 400; color: #5b6b82; font-size: 12px; }
+.proof {
+  background: #e0fbfc; border: 3px solid #22304a; border-radius: 12px;
+  padding: 8px 14px; font-size: 14.5px; line-height: 1.4;
+}
+.proof b { color: #9d0208; }
+.results-wrap { flex: 1; display: flex; gap: 12px; padding: 10px 12px 6px; min-height: 0; }
+.verdict {
+  width: 300px; background: #ffe3b3; border: 3px solid #22304a; border-radius: 12px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.verdict h2 { font-size: 30px; line-height: 1.15; }
+.verdict p { font-size: 16px; line-height: 1.45; }
+.verdict .row { display: flex; justify-content: space-between; font-size: 16px;
+  border-bottom: 2px dotted #c98a4b; padding-bottom: 5px; }
+.verdict button { text-align: center; font-weight: 800; font-size: 16px; background: #ffd166; }
+
+.stakes { display: flex; gap: 6px; }
+.stakes button { text-align: center; padding: 6px 2px; font-weight: 800; }
+.stakes button small { font-weight: 400; }
+.ledger { background:#fff; border:3px solid #22304a; border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.55; }
+.ledger b { color:#9d0208; }
